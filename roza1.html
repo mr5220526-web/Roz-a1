@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رمضان مبارک – Ramzan Mubarak Wish App</title>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    /* ─────────────────────────────────────────
+       RESET & BASE
+    ───────────────────────────────────────── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      height: 100%;
+      width: 100%;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #030d1a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* ─────────────────────────────────────────
+       ANIMATED BACKGROUND
+    ───────────────────────────────────────── */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg,
+        #030d1a 0%,
+        #071a2e 30%,
+        #04201e 60%,
+        #030d1a 100%
+      );
+      z-index: 0;
+    }
+    .bg-glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .glow-1 {
+      width: 480px; height: 480px;
+      top: -130px; left: -130px;
+      background: radial-gradient(circle, rgba(0,110,85,0.28) 0%, transparent 70%);
+      animation: glowPulse 6s ease-in-out infinite;
+    }
+    .glow-2 {
+      width: 420px; height: 420px;
+      bottom: -100px; right: -100px;
+      background: radial-gradient(circle, rgba(0,60,130,0.32) 0%, transparent 70%);
+      animation: glowPulse 7s 1.5s ease-in-out infinite;
+    }
+    .glow-3 {
+      width: 320px; height: 320px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(20,90,65,0.18) 0%, transparent 70%);
+      animation: glowPulse 5s 0.8s ease-in-out infinite;
+    }
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50%       { opacity: 1;    transform: scale(1.13); }
+    }
+    /* Sparkle particles */
+    .particle {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      animation: twinkle var(--dur) var(--del) ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.12; transform: scale(0.7); }
+      50%       { opacity: 1;   transform: scale(1.4); }
+    }
+    /* ─────────────────────────────────────────
+       CARD WRAPPER
+    ───────────────────────────────────────── */
+    .app-wrap {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 430px;
+    }
+    .app-card {
+      width: 100%;
+      background: rgba(8, 26, 44, 0.80);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(100, 220, 200, 0.14);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow:
+        0 10px 50px rgba(0,0,0,0.65),
+        0 0 0 1px rgba(100,220,200,0.07),
+        inset 0 1px 0 rgba(255,255,255,0.05);
+      transition: opacity 0.45s cubic-bezier(.4,0,.2,1),
+                  transform 0.45s cubic-bezier(.4,0,.2,1);
+    }
+    .app-card.hidden {
+      opacity: 0;
+      transform: translateY(28px) scale(0.96);
+    }
+    .app-card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    /* ─────────────────────────────────────────
+       CARD HEADER
+    ───────────────────────────────────────── */
+    .card-header {
+      background: linear-gradient(160deg, #062e26 0%, #073a30 45%, #061e38 100%);
+      padding: 28px 20px 22px;
+      text-align: center;
+      position: relative;
+      border-bottom: 1px solid rgba(100,220,200,0.11);
+      overflow: hidden;
+    }
+    /* Islamic pattern overlay */
+    .card-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2364dfdf' fill-opacity='0.045'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    /* Moon */
+    .moon-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+    .moon-icon {
+      font-size: 3.2rem;
+      color: #fbbf24;
+      line-height: 1;
+      display: block;
+      position: relative;
+      z-index: 2;
+      animation: moonGlow 3s ease-in-out infinite;
+      filter: drop-shadow(0 0 14px rgba(251,191,36,0.85));
+    }
+    .moon-ring {
+      position: absolute;
+      width: 65px; height: 65px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(251,191,36,0.28) 0%, transparent 70%);
+      animation: moonGlow 3s ease-in-out infinite;
+    }
+    @keyframes moonGlow {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(251,191,36,0.7));  opacity: 0.88; }
+      50%       { filter: drop-shadow(0 0 24px rgba(251,191,36,1.0)); opacity: 1;    }
+    }
+    /* Lanterns */
+    .lantern {
+      position: absolute;
+      top: 16px;
+      font-size: 2rem;
+      filter: drop-shadow(0 0 8px rgba(251,191,36,0.5));
+      animation: lanternFloat 4s ease-in-out infinite;
+    }
+    .lantern-l { left: 16px;  animation-delay: 0.6s; }
+    .lantern-r { right: 16px; animation-delay: 1.4s; }
+    @keyframes lanternFloat {
+      0%, 100% { transform: translateY(0px)  rotate(-5deg); }
+      50%       { transform: translateY(-9px) rotate(5deg);  }
+    }
+    /* Header title */
+    .header-title {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .urdu-title {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: #fbbf24;
+      line-height: 1.45;
+      text-shadow: 0 0 22px rgba(251,191,36,0.55);
+      direction: rtl;
+    }
+    .eng-sub {
+      font-size: 0.77rem;
+      color: rgba(100,220,200,0.65);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+    }
+    /* Decorative stars row */
+    .stars-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+    }
+    .deco-star {
+      color: rgba(251,191,36,0.55);
+      font-size: 0.78rem;
+      animation: starPulse 2s ease-in-out infinite;
+    }
+    .deco-star:nth-child(2) { animation-delay: 0.3s; }
+    .deco-star:nth-child(3) { animation-delay: 0.6s; }
+    .deco-star:nth-child(4) { animation-delay: 0.9s; }
+    .deco-star:nth-child(5) { animation-delay: 1.2s; }
+    @keyframes starPulse {
+      0%, 100% { opacity: 0.35; transform: scale(0.88); }
+      50%       { opacity: 1;   transform: scale(1.12); }
+    }
+    /* ─────────────────────────────────────────
+       SCREENS
+    ───────────────────────────────────────── */
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+      padding: 28px 24px 24px;
+      direction: rtl;
+    }
+    .screen.active {
+      display: flex;
+    }
+    /* ── Input Screen ── */
+    .welcome-block { text-align: center; }
+    .welcome-urdu {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 1.3rem;
+      color: #e2f8f5;
+      margin-bottom: 5px;
+      line-height: 1.65;
+    }
+    .welcome-hint {
+      font-size: 0.74rem;
+      color: rgba(100,200,180,0.5);
+      direction: ltr;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.4px;
+    }
+    /* Input field */
+    .input-box {
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0.04);
+      border: 1.5px solid rgba(100,220,200,0.18);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .input-box:focus-within {
+      border-color: rgba(100,220,200,0.5);
+      box-shadow: 0 0 0 3px rgba(100,220,200,0.1);
+    }
+    .input-icon-box {
+      padding: 14px 15px;
+      color: rgba(100,220,200,0.5);
+      font-size: 0.95rem;
+      border-left: 1px solid rgba(100,220,200,0.1);
+      flex-shrink: 0;
+    }
+    #nameInput {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 14px 16px;
+      font-size: 1.05rem;
+      color: #e2f8f5;
+      font-family: 'Noto Nastaliq Urdu', serif;
+      direction: rtl;
+      text-align: right;
+      width: 100%;
+    }
+    #nameInput::placeholder {
+      color: rgba(180,220,210,0.28);
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 0.95rem;
+    }
+    /* Error */
+    .error-box {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 0.9rem;
+      color: #f87171;
+      background: rgba(248,113,113,0.09);
+      border: 1px solid rgba(248,113,113,0.22);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: right;
+      direction: rtl;
+      display: none;
+      animation: shake 0.35s ease;
+    }
+    .error-box.show { display: block; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25%       { transform: translateX(-7px); }
+      75%       { transform: translateX(7px); }
+    }
+    /* Generate button */
+    .btn-generate {
+      width: 100%;
+      background: linear-gradient(135deg, #0d6651 0%, #0a7a5a 50%, #064d3e 100%);
+      border: 1px solid rgba(100,220,200,0.28);
+      border-radius: 16px;
+      padding: 16px 20px;
+      color: #e2f8f5;
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 1.12rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+      box-shadow:
+        0 4px 22px rgba(0,120,90,0.38),
+        inset 0 1px 0 rgba(255,255,255,0.07);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-generate::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 55%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.09), transparent);
+      transition: left 0.55s;
+    }
+    .btn-generate:hover::after { left: 160%; }
+    .btn-generate:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,140,100,0.48);
+      background: linear-gradient(135deg, #0f7a60 0%, #0d9070 50%, #076050 100%);
+    }
+    .btn-generate:active { transform: scale(0.96); }
+    .btn-ic-gold { color: #fbbf24; font-size: 0.88rem; }
+    .btn-ic-dim  { color: rgba(200,240,230,0.4); font-size: 0.8rem; }
+    /* Divider dots */
+    .dot-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .dot {
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: rgba(100,220,200,0.22);
+    }
+    .hint-text {
+      text-align: center;
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 0.85rem;
+      color: rgba(160,220,200,0.45);
+      line-height: 1.75;
+    }
+    /* ── Message Screen ── */
+    .msg-label {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 0.95rem;
+      color: rgba(200,240,230,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .message-card {
+      background: linear-gradient(160deg,
+        rgba(6,52,42,0.72) 0%,
+        rgba(4,30,52,0.82) 100%
+      );
+      border: 1px solid rgba(100,220,200,0.18);
+      border-radius: 20px;
+      padding: 24px 22px 20px;
+      box-shadow:
+        0 4px 26px rgba(0,0,0,0.32),
+        inset 0 1px 0 rgba(100,220,200,0.07);
+      position: relative;
+      overflow: hidden;
+    }
+    .message-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(251,191,36,0.5), transparent);
+    }
+    .msg-top-deco {
+      text-align: center;
+      font-size: 0.92rem;
+      color: rgba(251,191,36,0.58);
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+      font-family: 'Inter', sans-serif;
+    }
+    .msg-text {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 1.18rem;
+      line-height: 2.15;
+      color: #d1fae5;
+      text-align: right;
+      direction: rtl;
+      word-break: break-word;
+    }
+    .msg-bottom-deco {
+      text-align: center;
+      font-size: 0.72rem;
+      color: rgba(100,200,180,0.35);
+      letter-spacing: 1.8px;
+      margin-top: 14px;
+      font-family: 'Inter', sans-serif;
+    }
+    /* Action buttons row */
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .btn-action {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 10px;
+      border-radius: 14px;
+      border: 1.5px solid transparent;
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+      direction: rtl;
+    }
+    .btn-action:active { transform: scale(0.93); }
+    .btn-copy {
+      background: rgba(251,191,36,0.09);
+      border-color: rgba(251,191,36,0.28);
+      color: #fbbf24;
+    }
+    .btn-copy:hover {
+      background: rgba(251,191,36,0.17);
+      box-shadow: 0 4px 18px rgba(251,191,36,0.18);
+      transform: translateY(-2px);
+    }
+    .btn-copy.copied {
+      background: rgba(34,197,94,0.11);
+      border-color: rgba(34,197,94,0.38);
+      color: #4ade80;
+    }
+    .btn-share {
+      background: rgba(100,220,200,0.07);
+      border-color: rgba(100,220,200,0.22);
+      color: #64dfdf;
+    }
+    .btn-share:hover {
+      background: rgba(100,220,200,0.15);
+      box-shadow: 0 4px 18px rgba(100,220,200,0.15);
+      transform: translateY(-2px);
+    }
+    /* Back button */
+    .btn-back {
+      width: 100%;
+      background: transparent;
+      border: 1.5px solid rgba(100,220,200,0.13);
+      border-radius: 14px;
+      padding: 12px 20px;
+      color: rgba(100,220,200,0.55);
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      direction: rtl;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-back:hover {
+      background: rgba(100,220,200,0.07);
+      border-color: rgba(100,220,200,0.28);
+      color: rgba(100,220,200,0.9);
+      transform: translateY(-1px);
+    }
+    .btn-back:active { transform: scale(0.96); }
+    /* ─────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────── */
+    .card-footer {
+      padding: 13px 20px;
+      border-top: 1px solid rgba(100,220,200,0.07);
+      background: rgba(0,0,0,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .footer-txt {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.74rem;
+      color: rgba(160,210,200,0.42);
+      letter-spacing: 1px;
+    }
+    .footer-txt strong {
+      color: rgba(251,191,36,0.62);
+      font-weight: 600;
+    }
+    .footer-star {
+      font-size: 0.6rem;
+      color: rgba(251,191,36,0.32);
+      animation: starPulse 2.5s ease-in-out infinite;
+    }
+    /* ─────────────────────────────────────────
+       COPY TOAST
+    ───────────────────────────────────────── */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: rgba(10,40,30,0.95);
+      border: 1px solid rgba(34,197,94,0.35);
+      color: #4ade80;
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 0.95rem;
+      padding: 12px 24px;
+      border-radius: 50px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.5);
+      z-index: 999;
+      transition: transform 0.35s cubic-bezier(.4,0,.2,1), opacity 0.35s;
+      opacity: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      direction: rtl;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+    /* ─────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────── */
+    @media (max-width: 480px) {
+      .app-wrap { max-width: 100%; }
+      .urdu-title { font-size: 1.55rem; }
+      .msg-text { font-size: 1.08rem; }
+      .screen { padding: 22px 18px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fixed Background -->
+  <div class="bg-layer"></div>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+  <div class="bg-glow glow-3"></div>
+  <!-- Sparkle Particles (injected by JS) -->
+  <div id="particles"></div>
+  <!-- ───────── MAIN CARD ───────── -->
+  <div class="app-wrap">
+    <div class="app-card visible" id="appCard">
+      <!-- ── Header ── -->
+      <div class="card-header">
+        <div class="lantern lantern-l">🪔</div>
+        <div class="lantern lantern-r">🪔</div>
+        <div class="moon-wrap">
+          <div class="moon-ring"></div>
+          <span class="moon-icon">☽</span>
+        </div>
+        <div class="header-title">
+          <span class="urdu-title">رَمَضَان مُبَارَک</span>
+          <span class="eng-sub">Ramzan Mubarak</span>
+        </div>
+        <div class="stars-row">
+          <span class="deco-star">✦</span>
+          <span class="deco-star">✧</span>
+          <span class="deco-star">✦</span>
+          <span class="deco-star">✧</span>
+          <span class="deco-star">✦</span>
+        </div>
+      </div>
+      <!-- ── Input Screen ── -->
+      <div class="screen active" id="screenInput">
+        <div class="welcome-block">
+          <p class="welcome-urdu">آپ کا نام درج کریں</p>
+          <p class="welcome-hint">Enter your name to get a personalized wish</p>
+        </div>
+        <div class="input-box">
+          <input
+            type="text"
+            id="nameInput"
+            placeholder="مثال: احمد / Ali"
+            maxlength="40"
+            autocomplete="off"
+          />
+          <div class="input-icon-box">
+            <i class="fa-solid fa-user"></i>
+          </div>
+        </div>
+        <div class="error-box" id="errorBox">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          براہ کرم اپنا نام درج کریں
+        </div>
+        <button class="btn-generate" id="btnGenerate" onclick="generateWish()">
+          <i class="fa-solid fa-star btn-ic-gold"></i>
+          مبارکباد حاصل کریں
+          <i class="fa-solid fa-arrow-left btn-ic-dim"></i>
+        </button>
+        <div class="dot-row">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <p class="hint-text">
+          <i class="fa-solid fa-moon" style="margin-left:6px;color:#64dfdf;"></i>
+          ماہِ رمضان کی رحمتیں آپ پر نازل ہوں
+        </p>
+      </div>
+      <!-- ── Message Screen ── -->
+      <div class="screen" id="screenMessage">
+        <div class="msg-label">
+          <span>آپ کا خصوصی پیغام</span>
+          <i class="fa-solid fa-envelope-open-text" style="color:#fbbf24;"></i>
+        </div>
+        <div class="message-card">
+          <div class="msg-top-deco">﷽</div>
+          <p class="msg-text" id="msgText"></p>
+          <div class="msg-bottom-deco">— ماہِ رمضان المبارک —</div>
+        </div>
+        <div class="action-row">
+          <button class="btn-action btn-copy" id="btnCopy" onclick="copyMessage()">
+            <i class="fa-solid fa-copy" id="copyIcon"></i>
+            <span id="copyLabel">کاپی کریں</span>
+          </button>
+          <button class="btn-action btn-share" onclick="shareMessage()">
+            <i class="fa-solid fa-share-nodes"></i>
+            <span>شیئر کریں</span>
+          </button>
+        </div>
+        <button class="btn-back" onclick="goBack()">
+          <i class="fa-solid fa-rotate-left"></i>
+          نیا نام درج کریں
+        </button>
+      </div>
+      <!-- ── Footer ── -->
+      <div class="card-footer">
+        <span class="footer-star">✦</span>
+        <span class="footer-txt">Made by <strong>Jibran</strong></span>
+        <span class="footer-star">✦</span>
+      </div>
+    </div><!-- /app-card -->
+  </div><!-- /app-wrap -->
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-check"></i>
+    پیغام کاپی ہو گیا
+  </div>
+  <!-- ─────────────────────────────────────────
+       JAVASCRIPT
+  ───────────────────────────────────────── -->
+  <script>
+    /* ── Urdu Messages ── */
+    const MESSAGES = [
+      name => `${name} کو رمضان مبارک! اللہ آپ کو صحت، برکت اور کامیابی عطا فرمائے۔ یہ ماہِ مبارک آپ کی زندگی میں خوشیاں اور رحمتیں لائے۔ آمین`,
+      name => `${name} کو رمضان کریم مبارک ہو! اللہ آپ کے روزوں کو قبول فرمائے، آپ کے گناہ معاف کرے اور آپ کو جنت کی خوشخبری دے۔ آمین`,
+      name => `ماہِ رمضان کی رحمتیں ${name} پر نازل ہوں۔ اللہ آپ کو اس ماہ میں عبادت، نیکی اور اپنی مغفرت پانے کی توفیق عطا فرمائے۔ آمین`,
+      name => `${name} کو رمضان مبارک! یہ پاک مہینہ آپ کے لیے خیر و برکت کا ذریعہ بنے۔ اللہ آپ کی دعائیں قبول کرے اور ہر خوشی عطا فرمائے۔ آمین`,
+      name => `رمضان المبارک مبارک ہو ${name}! اللہ آپ کو اس ماہِ رحمت میں ڈھیروں نیکیاں، صحت، سکون اور خوشی عطا فرمائے۔ آمین`,
+      name => `${name}، رمضان کا بابرکت مہینہ آپ پر نور و سعادت لائے۔ اللہ آپ کو اور آپ کے گھر والوں کو سلامت رکھے۔ آمین`,
+    ];
+    let currentMessage = '';
+    /* ── Sparkle Particles ── */
+    (function spawnParticles() {
+      const container = document.getElementById('particles');
+      for (let i = 0; i < 45; i++) {
+        const el = document.createElement('div');
+        el.className = 'particle';
+        const size = Math.random() * 3 + 1;
+        const isGold = Math.random() > 0.5;
+        el.style.cssText = `
+          width: ${size}px;
+          height: ${size}px;
+          left: ${Math.random() * 100}%;
+          top:  ${Math.random() * 100}%;
+          background: rgba(${isGold ? '250,210,75' : '80,220,195'}, ${Math.random() * 0.55 + 0.2});
+          box-shadow: 0 0 ${size * 2.5}px rgba(${isGold ? '250,210,75' : '80,220,195'}, 0.65);
+          --dur: ${(Math.random() * 3 + 2).toFixed(2)}s;
+          --del: ${(Math.random() * 4).toFixed(2)}s;
+        `;
+        container.appendChild(el);
+      }
+    })();
+    /* ── Enter key support ── */
+    document.getElementById('nameInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') generateWish();
+    });
+    /* ── Generate ── */
+    function generateWish() {
+      const input = document.getElementById('nameInput');
+      const error = document.getElementById('errorBox');
+      const name  = input.value.trim();
+      if (!name) {
+        error.classList.add('show');
+        // Re-trigger shake
+        error.style.animation = 'none';
+        void error.offsetWidth;
+        error.style.animation = '';
+        input.focus();
+        return;
+      }
+      error.classList.remove('show');
+      // Pick random message
+      const idx = Math.floor(Math.random() * MESSAGES.length);
+      currentMessage = MESSAGES[idx](name);
+      document.getElementById('msgText').textContent = currentMessage;
+      // Reset copy button
+      resetCopyBtn();
+      // Animate card out → switch screen → animate in
+      transition(() => {
+        document.getElementById('screenInput').classList.remove('active');
+        document.getElementById('screenMessage').classList.add('active');
+      });
+    }
+    /* ── Go Back ── */
+    function goBack() {
+      transition(() => {
+        document.getElementById('screenMessage').classList.remove('active');
+        document.getElementById('screenInput').classList.add('active');
+        document.getElementById('nameInput').value = '';
+        document.getElementById('errorBox').classList.remove('show');
+        currentMessage = '';
+        resetCopyBtn();
+        setTimeout(() => document.getElementById('nameInput').focus(), 420);
+      });
+    }
+    /* ── Smooth screen transition ── */
+    function transition(swapFn) {
+      const card = document.getElementById('appCard');
+      card.classList.remove('visible');
+      card.classList.add('hidden');
+      setTimeout(() => {
+        swapFn();
+        card.classList.remove('hidden');
+        card.classList.add('visible');
+      }, 460);
+    }
+    /* ── Copy ── */
+    async function copyMessage() {
+      if (!currentMessage) return;
+      try {
+        await navigator.clipboard.writeText(currentMessage);
+      } catch (e) {
+        // Fallback for older browsers
+        const ta = document.createElement('textarea');
+        ta.value = currentMessage;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      showCopied();
+      showToast();
+    }
+    function showCopied() {
+      const btn   = document.getElementById('btnCopy');
+      const icon  = document.getElementById('copyIcon');
+      const label = document.getElementById('copyLabel');
+      btn.classList.add('copied');
+      icon.className  = 'fa-solid fa-check';
+      label.textContent = 'کاپی ہو گیا';
+      setTimeout(resetCopyBtn, 2800);
+    }
+    function resetCopyBtn() {
+      const btn   = document.getElementById('btnCopy');
+      const icon  = document.getElementById('copyIcon');
+      const label = document.getElementById('copyLabel');
+      if (!btn) return;
+      btn.classList.remove('copied');
+      icon.className  = 'fa-solid fa-copy';
+      label.textContent = 'کاپی کریں';
+    }
+    function showToast() {
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+    /* ── Share ── */
+    async function shareMessage() {
+      if (!currentMessage) return;
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'رمضان مبارک',
+            text:  currentMessage,
+          });
+        } catch (e) {
+          // User cancelled – do nothing
+        }
+      } else {
+        alert('آپ کا براؤزر شیئر کو سپورٹ نہیں کرتا۔\nبراہ کرم پیغام کاپی کریں۔');
+      }
+    }
+    /* ── Clear error on typing ── */
+    document.getElementById('nameInput').addEventListener('input', () => {
+      document.getElementById('errorBox').classList.remove('show');
+    });
+  </script>
+</body>
+</html>
